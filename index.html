@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Editor com Efeitos Reais</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #222; color: #fff; padding: 20px; }
+  h1 { text-align: center; margin-bottom: 20px; }
+  section { margin-bottom: 30px; padding: 10px; background: #333; border-radius: 8px; }
+  button { padding: 10px 15px; margin-top: 10px; border: none; border-radius: 5px; background: #ff3; cursor: pointer; font-weight: bold; }
+  button:hover { background: #fc0; }
+  video { width: 100%; max-width: 600px; display: block; margin: 10px auto; border: 2px solid #555; transition: all 0.5s ease; }
+</style>
+</head>
+<body>
+
+<h1>Editor com Efeitos Básicos</h1>
+
+<!-- Player de vídeo -->
+<video id="videoPreview" src="https://www.w3schools.com/html/mov_bbb.mp4" controls></video>
+
+<!-- Funções -->
+<section>
+  <h2>1. Reconhecimento de Cena</h2>
+  <button onclick="detectarCenas()">Detectar Cenas</button>
+</section>
+
+<section>
+  <h2>2. Zoom Dinâmico</h2>
+  <button onclick="aplicarZoom()">Aplicar Zoom</button>
+  <button onclick="reverterZoom()">Reverter Zoom</button>
+</section>
+
+<section>
+  <h2>3. Filtros de Emoção</h2>
+  <button onclick="aplicarFiltroCSS('feliz')">Feliz</button>
+  <button onclick="aplicarFiltroCSS('triste')">Triste</button>
+  <button onclick="aplicarFiltroCSS('cinematografico')">Cinematográfico</button>
+  <button onclick="removerFiltros()">Remover Filtros</button>
+</section>
+
+<script>
+const video = document.getElementById('videoPreview');
+
+function detectarCenas() {
+  alert('Reconhecimento de cena simulado.');
+}
+
+function aplicarZoom() {
+  // Aqui usamos CSS para dar o efeito de zoom no vídeo
+  video.style.transform = 'scale(1.5)';
+}
+
+function reverterZoom() {
+  video.style.transform = 'scale(1)';
+}
+
+// Filtros CSS
+function aplicarFiltroCSS(tipo) {
+  switch(tipo) {
+    case 'feliz':
+      // Ajuste de brilho, saturação etc.
+      video.style.filter = 'brightness(1.2) saturate(1.5) sepia(0.2)';
+      break;
+    case 'triste':
+      video.style.filter = 'brightness(0.8) saturate(0.5) grayscale(1)';
+      break;
+    case 'cinematografico':
+      video.style.filter = 'contrast(1.4) sepia(0.3)';
+      break;
+  }
+}
+
+function removerFiltros() {
+  video.style.filter = 'none';
+  video.style.transform = 'scale(1)';
+}
+</script>
+
+</body>
+</html>
